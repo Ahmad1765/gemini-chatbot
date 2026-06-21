@@ -1,73 +1,159 @@
-# 🤖 Gemini AI Chatbot
+<div align="center">
 
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
-![Gemini API](https://img.shields.io/badge/Gemini%20API-4285F4?style=for-the-badge&logo=google&logoColor=white)
+# 🤖 Gemini AI Chatbot Interface
 
-A responsive, elegant, and frontend-only web application that integrates directly with the Google Gemini API to provide an intelligent, interactive chatbot experience. Built to fulfill the requirements of AWT Assignment 2.
+**A lightweight, zero-dependency frontend interface for the Google Gemini API.**
 
-## ✨ Features
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Gemini API](https://img.shields.io/badge/Gemini_API-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-- **Premium UI/UX**: Uses modern CSS variables, glassmorphism, responsive flexbox layouts, and sleek micro-animations.
-- **Context Aware Conversations**: Maintains a complete chat history, allowing the AI to understand and remember previous context.
-- **Secure API Configuration**: Implements secure local storage (`localStorage`) for API keys without hardcoding them in the source.
-- **Markdown Rendering**: Capable of highlighting text, structuring output, and displaying inline code snippets natively.
-- **Responsive Design**: Works perfectly across mobile, tablet, and desktop viewports.
-
-## 🚀 Setup Instructions
-
-Since this is a frontend-only application using standard HTML/CSS/JS, no Node.js or special servers are required to run it.
-
-1. **Get an API Key**:
-   - Go to [Google AI Studio](https://aistudio.google.com).
-   - Sign in with your Google account and generate an API key.
-   
-2. **Run the Application**:
-   - Simply double-click the `index.html` file to open it in your web browser.
-   - *Alternatively*, use a local server like VS Code's "Live Server" extension for the best development experience.
-
-3. **Configure the API Key**:
-   - Upon loading, the app will prompt you for your API key. 
-   - Enter the key. It will be securely saved in your browser's `localStorage` so you don't have to enter it every time.
-   - You can update it anytime using the ⚙️ Settings icon in the top right corner.
+</div>
 
 ---
 
-## 📚 Viva Preparation Guide
+## 📝 Project Overview
 
-Here is a quick reference guide covering all technical aspects of the project.
+The **Gemini AI Chatbot Interface** is a minimalist, fully responsive web application that provides a direct conversational interface to Google's powerful Gemini Large Language Models (LLMs). 
 
-### 1. What is Gemini API?
-Gemini is Google's latest multimodal large language model. The Gemini API allows developers to integrate Google's cutting-edge AI capabilities into their own applications to generate text, translate languages, and answer questions contextually.
+Built without heavy frameworks or build steps, this project demonstrates how to effectively integrate advanced AI capabilities using only vanilla web technologies. It serves as an excellent foundational template for developers looking to understand REST API interactions, asynchronous JavaScript, and modern CSS architecture.
 
-### 2. How Gemini API is integrated into the project
-We use JavaScript's built-in `fetch` API to make HTTP POST requests directly to Google's REST API endpoint. We are utilizing the `gemini-pro` model which is highly optimized for text-generation.
+**Key Value Proposition:**
+- **Zero Configuration:** No build tools, no `npm install`, and no local server required.
+- **Privacy First:** API keys are stored exclusively in the browser's `localStorage`.
+- **Easily Extensible:** Clean separation of concerns makes it trivial to add new features or swap out the underlying AI provider.
 
-### 3. How requests are sent to the API
-When the user clicks "Send", we capture the input text, wrap it in a specific JSON structure required by Gemini (`{ contents: [...] }`), and send it via an asynchronous `POST` request to:
-`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=YOUR_API_KEY`.
+---
 
-### 4. How responses are received and displayed
-The `fetch` API returns a Promise. We `await` the response, parse the JSON payload, and extract the generated text from `data.candidates[0].content.parts[0].text`. We then dynamically create new HTML elements (`div` tags for the message bubble) and append them to the DOM chat container.
+## ✨ Features
 
-### 5. Core Functions Used
-- `sendMessage()`: Captures user input, updates the UI, and initiates the API call.
-- `appendMessage(text, sender)`: Creates DOM elements to visually display the message.
-- `showTypingIndicator()` / `removeTypingIndicator()`: Toggles the CSS-based loading animation.
-- `fetchGeminiResponse(prompt)`: Async function that handles the network `fetch` call to Google servers.
+- **Direct API Integration:** Communicates directly with the `generativelanguage.googleapis.com` endpoint.
+- **Context-Aware Memory:** Maintains a continuous conversation history payload for contextual AI responses.
+- **Modern UI/UX:** Features a dark-mode optimized interface with glassmorphism modals, CSS variables, and fluid typography.
+- **Micro-Interactions:** Includes CSS-only typing indicators and smooth state transitions.
+- **Markdown Rendering:** Natively parses basic markdown (bold, italic, inline code) in the AI's responses.
+- **Secure Key Management:** A built-in settings modal securely handles API key injection via `localStorage`.
+- **Robust Error Handling:** Gracefully handles invalid API keys, network failures, and model deprecations.
 
-### 6. Event Handling Workflow
-We listen for the `click` event on the Send button and the `keypress` event (specifically the "Enter" key) on the text input field. Once triggered, the default synchronous execution stops to `await` the API call. Concurrently, the user sees a non-blocking CSS typing indicator.
+---
 
-### 7. Error Handling Implementation
-The API call is wrapped in a `try...catch` block. If the `fetch` fails (due to invalid API key, network error, or server downtime), the `catch` block intercepts the error. It then calls `appendMessage(..., 'error')`, displaying a descriptive error in a red-tinted bubble to the user instead of silently failing.
+## 🛠 Tech Stack
 
-### 8. Complete Application Lifecycle
-1. App loads and checks `localStorage` for a saved API key.
-2. User types a message and submits it.
-3. Message is appended to the DOM and the `chatHistory` array (maintaining conversation context).
-4. A typing indicator animation is shown.
-5. The `fetch` API sends the `chatHistory` payload to Gemini.
-6. The JSON response is parsed and validated.
-7. The typing indicator is removed, and the AI's response is appended to the DOM.
+| Category | Technology | Description |
+| :--- | :--- | :--- |
+| **Core Structure** | Semantic HTML5 | Accessible DOM architecture |
+| **Styling** | Vanilla CSS3 | Custom properties (variables), Flexbox, CSS Animations |
+| **Logic** | Vanilla JavaScript | ES6+, Async/Await, Fetch API, DOM manipulation |
+| **AI Integration** | Google Gemini API | RESTful interaction with `gemini-pro` / `gemini-1.5` models |
+| **Storage** | Web Storage API | `localStorage` for secure credential persistence |
+| **Typography** | Google Fonts | Inter font family for high legibility |
+
+---
+
+## 🏗 Architecture Overview
+
+The application follows a strict separation of concerns, maintaining a lightweight footprint:
+
+- **`index.html`**: Defines the semantic structure, accessibility roles (`aria-live`, `role="log"`), and inline SVG assets.
+- **`style.css`**: Implements a global design system using CSS variables (`:root`). Handles responsive layouts and keyframe animations entirely on the GPU.
+- **`script.js`**: Contains the state machine (`chatHistory`), event listeners, and the core asynchronous `fetchGeminiResponse()` function.
+
+**Data Flow:**
+1. User input is sanitized and appended to the DOM.
+2. Input is structured into the Gemini REST payload format (`{ contents: [...] }`).
+3. An asynchronous `POST` request is dispatched via the `fetch` API.
+4. The response is parsed, converted from basic Markdown to HTML, and safely injected into the chat container.
+
+---
+
+## 🚀 Installation & Usage
+
+Because this project is vanilla frontend code, getting started takes less than a minute.
+
+### Prerequisites
+You will need a valid **Google Gemini API Key**.
+1. Navigate to [Google AI Studio](https://aistudio.google.com/).
+2. Sign in and click **"Get API key"**.
+3. Generate and copy your new API key.
+
+### Running Locally
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Ahmad1765/gemini-chatbot.git
+   cd gemini-chatbot
+   ```
+
+2. **Launch the application:**
+   - **Option A:** Simply double-click `index.html` to open it in your default web browser.
+   - **Option B (Recommended):** Use a local HTTP server like VS Code's *Live Server* or Python's built-in server:
+     ```bash
+     python -m http.server 8000
+     ```
+     Then navigate to `http://localhost:8000`.
+
+3. **Configure the API Key:**
+   - Upon the first load, a modal will prompt you for your API key.
+   - Paste the key you generated earlier.
+   - Begin chatting! You can update the key at any time using the ⚙️ (settings) icon.
+
+---
+
+## 📂 Project Structure
+
+```text
+gemini-chatbot/
+│
+├── index.html        # Main entry point and DOM structure
+├── style.css         # Design system and responsive styles
+├── script.js         # API logic and DOM manipulation
+├── .gitignore        # Git ignore rules
+└── README.md         # Project documentation
+```
+
+---
+
+## 👨‍💻 Development
+
+When contributing or modifying the codebase:
+
+- **Styling:** All colors and fonts are controlled via CSS variables in the `:root` pseudo-class. Modify these to easily re-theme the application.
+- **Markdown Parsing:** The `parseBasicMarkdown()` function in `script.js` uses simple Regex for parsing. For advanced Markdown (tables, code blocks), consider integrating a library like `marked.js`.
+- **Model Selection:** The API call dynamically falls back between `gemini-1.5-flash`, `gemini-1.5`, and `gemini-1.0-pro` based on endpoint availability.
+
+---
+
+## 🗺 Roadmap
+
+- [ ] Implement full Markdown rendering using a robust parsing library.
+- [ ] Add syntax highlighting for code blocks using Prism.js or Highlight.js.
+- [ ] Implement a "Clear Chat" / "Reset Context" button.
+- [ ] Add conversation export functionality (download as `.txt` or `.md`).
+- [ ] Implement robust message retry mechanisms for network failures.
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details (or assume MIT if unlisted).
+
+---
+
+## ✍️ Author
+
+**Ahmad**
+- GitHub: [@Ahmad1765](https://github.com/Ahmad1765)

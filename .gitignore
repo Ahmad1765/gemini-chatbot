@@ -1,32 +1,88 @@
-# Node.js
-node_modules/
+# ==============================================================================
+# Professional .gitignore for Vanilla Frontend / Web Projects
+# ==============================================================================
 
-# OS generated files
+# ------------------------------------------------------------------------------
+# Node.js & Package Managers
+# (Included for future-proofing if npm/yarn/pnpm is adopted for tooling)
+# ------------------------------------------------------------------------------
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ------------------------------------------------------------------------------
+# Environment Variables & Secrets
+# (Crucial to prevent accidental API key leaks)
+# ------------------------------------------------------------------------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+
+# ------------------------------------------------------------------------------
+# Editor & IDE Configuration
+# (Excludes personal developer workspace settings)
+# ------------------------------------------------------------------------------
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains (WebStorm, IntelliJ)
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Other Editors
+.directory
+*.swp
+*.swo
+*~
+.viminfo
+
+# ------------------------------------------------------------------------------
+# Operating System Generated Files
+# ------------------------------------------------------------------------------
+# macOS
 .DS_Store
 .DS_Store?
 ._*
 .Spotlight-V100
 .Trashes
 ehthumbs.db
+ehthumbs_vista.db
+.AppleDouble
+.LSOverride
+
+# Windows
 Thumbs.db
+Thumbs.db:encryptable
+desktop.ini
+$RECYCLE.BIN/
 
-# Editor directories and files
-.idea/
-.vscode/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-*.swp
-
-# Environment variables
-.env
-.env.local
-
-# Logs
-logs
+# ------------------------------------------------------------------------------
+# Build Artifacts & Logs
+# ------------------------------------------------------------------------------
+dist/
+build/
+out/
+logs/
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+
+# ------------------------------------------------------------------------------
+# Caches
+# ------------------------------------------------------------------------------
+.eslintcache
+.stylelintcache
+.prettiercache
